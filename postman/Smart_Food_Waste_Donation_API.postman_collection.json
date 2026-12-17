@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "Smart Food Waste Management & Donation API",
+    "_postman_id": "a7f14b6e-24c3-4b5a-9b1c-83b5b5f20004",
+    "description": "Postman collection for Problem Statement 4: Smart Food Waste Management & Donation System (Spring Boot + MySQL).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "donorId", "value": "1" },
+    { "key": "ngoId", "value": "1" },
+    { "key": "donationId", "value": "1" },
+    { "key": "requestId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Register Donor",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Royal Orchid Banquet\",\n  \"organizationType\": \"Event Organizer\",\n  \"email\": \"events@royalorchid.in\",\n  \"phone\": \"+91 98261 55443\",\n  \"address\": \"Link Road No. 2\",\n  \"city\": \"Bhopal\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/donors",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "donors"]
+        }
+      }
+    },
+    {
+      "name": "2. Get All Donors",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/donors",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "donors"]
+        }
+      }
+    },
+    {
+      "name": "3. Register NGO",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Seva Hunger Relief Trust\",\n  \"registrationNumber\": \"NGO-MP-2026-889\",\n  \"contactPerson\": \"Kiran Patel\",\n  \"email\": \"dispatch@sevahunger.org\",\n  \"phone\": \"+91 94251 88776\",\n  \"address\": \"Habibganj Road\",\n  \"city\": \"Bhopal\",\n  \"capacityKg\": 180.0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/ngos",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "ngos"]
+        }
+      }
+    },
+    {
+      "name": "4. Get All NGOs",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/ngos",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "ngos"]
+        }
+      }
+    },
+    {
+      "name": "5. Post Surplus Food Donation",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"donorId\": {{donorId}},\n  \"foodName\": \"Veg Thali Packs (Rice, Paneer, Roti)\",\n  \"foodType\": \"Cooked Meal\",\n  \"quantityKg\": 20.0,\n  \"servingsCount\": 50,\n  \"pickupLocation\": \"Royal Orchid Main Kitchen Gate, Link Road 2\",\n  \"expiryTime\": \"2026-12-18T23:30:00\",\n  \"description\": \"Freshly cooked banquet surplus in sealed foil trays.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/donations",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "donations"]
+        }
+      }
+    },
+    {
+      "name": "6. View Available Food Donations",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/donations/available",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "donations", "available"]
+        }
+      }
+    },
+    {
+      "name": "7. NGO Request Food Collection",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ngoId\": {{ngoId}},\n  \"requestedQuantityKg\": 20.0,\n  \"pickupNotes\": \"Pickup van with 2 volunteers arriving in 25 mins.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/donations/{{donationId}}/request",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "donations", "{{donationId}}", "request"]
+        }
+      }
+    },
+    {
+      "name": "8. Donor Accept Request (Update Status -> Accepted)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Accepted\",\n  \"requestId\": {{requestId}}\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/donations/{{donationId}}/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "donations", "{{donationId}}", "status"]
+        }
+      }
+    },
+    {
+      "name": "9. Mark Donation Collected (Update Status -> Collected)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Collected\",\n  \"requestId\": {{requestId}}\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/donations/{{donationId}}/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "donations", "{{donationId}}", "status"]
+        }
+      }
+    },
+    {
+      "name": "10. Get Donation Statistics",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/donations/statistics",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "donations", "statistics"]
+        }
+      }
+    }
+  ]
+}
